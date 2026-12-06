@@ -1,0 +1,126 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\36315\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+Using --randomly-seed=2311390334
+rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-3099
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 98 items
+
+tests/test_permission_matrix.py::test_admin_is_a_superset_of_editor_and_reviewer PASSED [  1%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.privacy_policy.publish] PASSED [  2%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.rollback] PASSED [  3%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.application.delete] PASSED [  4%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.approve] PASSED [  5%]
+tests/test_permission_matrix.py::test_every_route_is_covered_by_the_registry PASSED [  6%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.media.upload] PASSED [  7%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.audit.read] PASSED [  8%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.lead.retry] PASSED [  9%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.reject] PASSED [ 10%]
+tests/test_permission_matrix.py::test_registry_has_no_phantom_routes PASSED [ 11%]
+tests/test_permission_matrix.py::test_editor_permissions_are_draft_scoped PASSED [ 12%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.submit_review] PASSED [ 13%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.read] PASSED [ 14%]
+tests/test_permission_matrix.py::test_roles_are_exactly_the_three_contracted_roles PASSED [ 15%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.edit] PASSED [ 16%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.create] PASSED [ 17%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.page.publish] PASSED [ 18%]
+tests/test_permission_matrix.py::test_every_declared_action_exists PASSED [ 19%]
+tests/test_permission_matrix.py::test_action_has_roles_and_description[site.visit_slot.configure] PASSED [ 20%]
+tests/test_permission_matrix.py::test_seeded_matrix_equals_code_matrix PASSED [ 21%]
+tests/test_permission_matrix.py::test_every_route_is_guarded_by_its_declared_action PASSED [ 22%]
+tests/test_permission_matrix.py::test_reviewer_permissions_are_review_scoped PASSED [ 23%]
+tests/test_permissions_denied.py::test_editor_cannot_read_audit_log PASSED [ 24%]
+tests/test_permissions_denied.py::test_admin_action_on_unknown_actor_still_401 PASSED [ 25%]
+tests/test_permissions_denied.py::test_editor_and_reviewer_cannot_reach_admin_endpoints[POST-/api/v1/site/leads/{lead}/retry-None-site.lead.retry] PASSED [ 26%]
+tests/test_permissions_denied.py::test_editor_calling_approve_returns_403 PASSED [ 27%]
+tests/test_permissions_denied.py::test_editor_and_reviewer_cannot_reach_admin_endpoints[GET-/api/v1/site/audit-logs-None-site.audit.read] PASSED [ 28%]
+tests/test_permissions_denied.py::test_page_of_another_org_is_not_visible PASSED [ 29%]
+tests/test_permissions_denied.py::test_reviewer_cannot_create_edit_or_submit PASSED [ 30%]
+tests/test_permissions_denied.py::test_editor_calling_publish_and_rollback_returns_403 PASSED [ 31%]
+tests/test_permissions_denied.py::test_editor_and_reviewer_cannot_reach_admin_endpoints[POST-/api/v1/site/privacy-policies-payload3-site.privacy_policy.publish] PASSED [ 32%]
+tests/test_permissions_denied.py::test_missing_role_is_403 PASSED        [ 33%]
+tests/test_permissions_denied.py::test_unknown_action_in_dependency_factory_is_a_bug PASSED [ 34%]
+tests/test_permissions_denied.py::test_editor_and_reviewer_cannot_reach_admin_endpoints[POST-/api/v1/site/applications/{application}/delete-payload2-site.application.delete] PASSED [ 35%]
+tests/test_permissions_denied.py::test_editor_and_reviewer_cannot_reach_admin_endpoints[PUT-/api/v1/site/visit-slots/{slot}-payload0-site.visit_slot.configure] PASSED [ 36%]
+tests/test_permissions_denied.py::test_admin_holds_editor_and_reviewer_actions PASSED [ 37%]
+tests/test_permissions_denied.py::test_permissions_are_additive_for_multi_role_principals PASSED [ 38%]
+tests/test_permissions_denied.py::test_missing_identity_is_401 PASSED    [ 39%]
+tests/test_permissions_denied.py::test_unknown_role_is_403 PASSED        [ 40%]
+tests/test_self_review.py::test_flag_values_that_mean_deny[0] PASSED     [ 41%]
+tests/test_self_review.py::test_self_review_flag_does_not_leak_into_other_people_actions PASSED [ 42%]
+tests/test_self_review.py::test_flag_values_that_mean_deny[false] PASSED [ 43%]
+tests/test_self_review.py::test_default_is_deny_when_env_var_is_absent PASSED [ 44%]
+tests/test_self_review.py::test_admin_cannot_approve_own_submitted_version PASSED [ 45%]
+tests/test_self_review.py::test_editor_with_reviewer_role_still_cannot_review_own_version PASSED [ 46%]
+tests/test_self_review.py::test_env_flag_also_applies_to_reject_and_marks_it PASSED [ 47%]
+tests/test_self_review.py::test_flag_values_that_mean_deny[off] PASSED   [ 48%]
+tests/test_self_review.py::test_flag_values_that_mean_deny[] PASSED      [ 50%]
+tests/test_self_review.py::test_env_flag_allows_self_review_and_marks_the_audit_row PASSED [ 51%]
+tests/test_self_review.py::test_other_reviewer_approves_and_is_not_flagged PASSED [ 52%]
+tests/test_self_review.py::test_admin_cannot_reject_own_submitted_version PASSED [ 53%]
+tests/test_audit_db_privileges.py::test_owner_delete_is_blocked_by_the_append_only_trigger PASSED [ 54%]
+tests/test_audit_db_privileges.py::test_app_role_cannot_truncate_audit_log PASSED [ 55%]
+tests/test_audit_db_privileges.py::test_application_role_is_not_the_owner PASSED [ 56%]
+tests/test_audit_db_privileges.py::test_app_role_cannot_delete_audit_log PASSED [ 57%]
+tests/test_audit_db_privileges.py::test_app_role_privilege_matrix PASSED [ 58%]
+tests/test_audit_db_privileges.py::test_app_role_keeps_dml_on_business_tables PASSED [ 59%]
+tests/test_audit_db_privileges.py::test_app_role_cannot_update_audit_log PASSED [ 60%]
+tests/test_audit_db_privileges.py::test_owner_update_is_blocked_by_the_append_only_trigger PASSED [ 61%]
+tests/test_audit_db_privileges.py::test_public_has_no_privileges_on_audit_log PASSED [ 62%]
+tests/test_audit_db_privileges.py::test_blocked_update_leaves_rows_untouched PASSED [ 63%]
+tests/test_audit_db_privileges.py::test_app_role_can_still_insert_audit_rows PASSED [ 64%]
+tests/test_workflow.py::test_health_endpoints PASSED                     [ 65%]
+tests/test_workflow.py::test_publish_before_approval_is_409 PASSED       [ 66%]
+tests/test_workflow.py::test_rollback_to_unknown_version_is_404 PASSED   [ 67%]
+tests/test_workflow.py::test_visit_slot_window_is_validated PASSED       [ 68%]
+tests/test_workflow.py::test_rollback_to_current_version_is_409 PASSED   [ 69%]
+tests/test_workflow.py::test_self_review_flag_is_stored_as_boolean PASSED [ 70%]
+tests/test_workflow.py::test_lead_retry_twice_then_synced_is_409 PASSED  [ 71%]
+tests/test_workflow.py::test_audit_logs_are_scoped_per_org PASSED        [ 72%]
+tests/test_workflow.py::test_duplicate_slug_is_409 PASSED                [ 73%]
+tests/test_workflow.py::test_application_delete_twice_is_409 PASSED      [ 74%]
+tests/test_workflow.py::test_reject_then_edit_then_resubmit PASSED       [ 75%]
+tests/test_workflow.py::test_media_upload_requires_existing_page PASSED  [ 76%]
+tests/test_workflow.py::test_edit_while_in_review_is_409 PASSED          [ 77%]
+tests/test_workflow.py::test_audit_log_api_is_read_only_and_filterable PASSED [ 78%]
+tests/test_workflow.py::test_full_lifecycle_and_audit_order PASSED       [ 79%]
+tests/test_workflow.py::test_privacy_policy_version_is_unique PASSED     [ 80%]
+tests/test_workflow.py::test_new_version_and_rollback_chain PASSED       [ 81%]
+tests/test_audit_write_coverage.py::test_ip_is_not_stored_in_clear PASSED [ 82%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[publish] PASSED [ 83%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[create_page] PASSED [ 84%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[upload_media] PASSED [ 85%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[publish_privacy_policy] PASSED [ 86%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[rollback] PASSED [ 87%]
+tests/test_audit_write_coverage.py::test_denied_write_does_not_append_a_row PASSED [ 88%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[configure_visit_slot] PASSED [ 89%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[create_version] PASSED [ 90%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[edit_page] PASSED [ 91%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[retry_lead] PASSED [ 92%]
+tests/test_audit_write_coverage.py::test_illegal_transition_does_not_append_a_row PASSED [ 93%]
+tests/test_audit_write_coverage.py::test_two_consecutive_writes_append_two_rows PASSED [ 94%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[reject] PASSED [ 95%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[submit_review] PASSED [ 96%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[delete_application] PASSED [ 97%]
+tests/test_audit_write_coverage.py::test_scenario_inventory_covers_every_write_route PASSED [ 98%]
+tests/test_audit_write_coverage.py::test_write_endpoint_appends_exactly_one_audit_row[approve] PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_permissions_denied.py::test_editor_cannot_read_audit_log
+  C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_permissions_denied.py::test_editor_cannot_read_audit_log
+  C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 98 passed, 2 warnings in 23.34s =======================
+C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

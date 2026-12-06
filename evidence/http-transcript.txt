@@ -1,0 +1,85 @@
+官网后台权限与审计 · HTTP 记录（虚构数据，真实 PostgreSQL 16.9）
+生成时间：2026-12-06T02:05:15+00:00
+身份：editor=…001 reviewer=…002 admin=…003（S2-IAM 接口桩请求头）
+
+### 健康检查
+GET    /healthz
+   -> 200 {"status": "ok"}
+GET    /healthz/db
+   -> 200 {"status": "ok", "database": "reachable"}
+
+### 编辑：建草稿 → 改稿 → 传素材 → 提交审核
+POST   /api/v1/site/pages
+   -> 201 {"id": "da6f72d5-f990-435e-8876-ce5d8ada16ca", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "member-benefits", "title": "会员权益说明", "status": "draft", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.101095+08:00", "updated_at": "2026-12-06T10:05:15.101095+08:00", "versions": [{"id": "41342495-a146-41fa-90c5-9c6baaf640ed", "version_no": 1, "title": "会员权益说明", "body_md": "# 会员权益", "status": "draft", "submitted_by": null, "submitted_at": null, "reviewed_by": null, "reviewed_at": null, "review_no...
+PATCH  /api/v1/site/pages/da6f72d5-f990-435e-8876-ce5d8ada16ca
+   -> 200 {"id": "da6f72d5-f990-435e-8876-ce5d8ada16ca", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "member-benefits", "title": "会员权益说明（修订）", "status": "draft", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.101095+08:00", "updated_at": "2026-12-06T10:05:15.126507+08:00", "versions": [{"id": "41342495-a146-41fa-90c5-9c6baaf640ed", "version_no": 1, "title": "会员权益说明（修订）", "body_md": "# 会员权益\n\n补充条款。", "status": "draft", "submitted_by": null, "submitted_at": null, "reviewed_by": null, "reviewed_at":...
+POST   /api/v1/site/media
+   -> 201 {"id": "9c7a14dc-fdae-4d35-ac7c-22da37be1691", "page_id": "da6f72d5-f990-435e-8876-ce5d8ada16ca", "filename": "benefits-cover.png", "content_type": "image/png", "size_bytes": 40960, "storage_key": "22222222-2222-4222-8222-222222222222/media/024e9ad52c884a35991d8cda437df70f", "created_at": "2026-12-06T10:05:15.137219+08:00"}
+POST   /api/v1/site/pages/da6f72d5-f990-435e-8876-ce5d8ada16ca/submit-review
+   -> 200 {"id": "da6f72d5-f990-435e-8876-ce5d8ada16ca", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "member-benefits", "title": "会员权益说明（修订）", "status": "in_review", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.101095+08:00", "updated_at": "2026-12-06T10:05:15.146684+08:00", "versions": [{"id": "41342495-a146-41fa-90c5-9c6baaf640ed", "version_no": 1, "title": "会员权益说明（修订）", "body_md": "# 会员权益\n\n补充条款。", "status": "submitted", "submitted_by": "aaaaaaaa-0000-4000-8000-000000000001", "submitted_at":...
+
+### 编辑越权：approve / publish 均 403
+POST   /api/v1/site/pages/da6f72d5-f990-435e-8876-ce5d8ada16ca/versions/1/approve
+   -> 403 {"detail": {"code": "permission_denied", "action": "site.page.approve", "required_roles": ["site_admin", "site_reviewer"], "actor_roles": ["site_editor"]}}
+POST   /api/v1/site/pages/da6f72d5-f990-435e-8876-ce5d8ada16ca/publish
+   -> 403 {"detail": {"code": "permission_denied", "action": "site.page.publish", "required_roles": ["site_admin", "site_reviewer"], "actor_roles": ["site_editor"]}}
+
+### 审核与发布
+POST   /api/v1/site/pages/da6f72d5-f990-435e-8876-ce5d8ada16ca/versions/1/approve
+   -> 200 {"id": "da6f72d5-f990-435e-8876-ce5d8ada16ca", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "member-benefits", "title": "会员权益说明（修订）", "status": "approved", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.101095+08:00", "updated_at": "2026-12-06T10:05:15.158755+08:00", "versions": [{"id": "41342495-a146-41fa-90c5-9c6baaf640ed", "version_no": 1, "title": "会员权益说明（修订）", "body_md": "# 会员权益\n\n补充条款。", "status": "approved", "submitted_by": "aaaaaaaa-0000-4000-8000-000000000001", "submitted_at": "...
+POST   /api/v1/site/pages/da6f72d5-f990-435e-8876-ce5d8ada16ca/publish
+   -> 200 {"id": "da6f72d5-f990-435e-8876-ce5d8ada16ca", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "member-benefits", "title": "会员权益说明（修订）", "status": "published", "current_version_no": 1, "published_version_no": 1, "created_at": "2026-12-06T10:05:15.101095+08:00", "updated_at": "2026-12-06T10:05:15.167175+08:00", "versions": [{"id": "41342495-a146-41fa-90c5-9c6baaf640ed", "version_no": 1, "title": "会员权益说明（修订）", "body_md": "# 会员权益\n\n补充条款。", "status": "published", "submitted_by": "aaaaaaaa-0000-4000-8000-000000000001", "submitted_at": "2...
+
+### 自审回避（默认 SITE_ALLOW_SELF_REVIEW=false）
+POST   /api/v1/site/pages
+   -> 201 {"id": "3dad008c-2d85-4d5f-b739-d1cee38d3694", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "visit-guide", "title": "参观指引", "status": "draft", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.175520+08:00", "updated_at": "2026-12-06T10:05:15.175520+08:00", "versions": [{"id": "75b9ec59-a528-479f-a3e8-8583deb7ea30", "version_no": 1, "title": "参观指引", "body_md": "# 参观指引", "status": "draft", "submitted_by": null, "submitted_at": null, "reviewed_by": null, "reviewed_at": null, "review_note": nul...
+POST   /api/v1/site/pages/3dad008c-2d85-4d5f-b739-d1cee38d3694/submit-review
+   -> 200 {"id": "3dad008c-2d85-4d5f-b739-d1cee38d3694", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "visit-guide", "title": "参观指引", "status": "in_review", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.175520+08:00", "updated_at": "2026-12-06T10:05:15.180557+08:00", "versions": [{"id": "75b9ec59-a528-479f-a3e8-8583deb7ea30", "version_no": 1, "title": "参观指引", "body_md": "# 参观指引", "status": "submitted", "submitted_by": "aaaaaaaa-0000-4000-8000-000000000003", "submitted_at": "2026-12-06T02:05:15.181...
+POST   /api/v1/site/pages/3dad008c-2d85-4d5f-b739-d1cee38d3694/versions/1/approve
+   -> 403 {"detail": {"code": "self_review_forbidden", "message": "the submitter cannot review their own submitted version", "page_id": "3dad008c-2d85-4d5f-b739-d1cee38d3694", "version_no": 1}}
+
+### 自审豁免（SITE_ALLOW_SELF_REVIEW=true，审计标 self_review）
+POST   /api/v1/site/pages/3dad008c-2d85-4d5f-b739-d1cee38d3694/versions/1/approve
+   -> 200 {"id": "3dad008c-2d85-4d5f-b739-d1cee38d3694", "org_id": "11111111-1111-4111-8111-111111111111", "site_id": "22222222-2222-4222-8222-222222222222", "slug": "visit-guide", "title": "参观指引", "status": "approved", "current_version_no": 1, "published_version_no": null, "created_at": "2026-12-06T10:05:15.175520+08:00", "updated_at": "2026-12-06T10:05:15.193284+08:00", "versions": [{"id": "75b9ec59-a528-479f-a3e8-8583deb7ea30", "version_no": 1, "title": "参观指引", "body_md": "# 参观指引", "status": "approved", "submitted_by": "aaaaaaaa-0000-4000-8000-000000000003", "submitted_at": "2026-12-06T10:05:15.18126...
+
+### 管理员：参观时段 / 线索重试 / 删除申请 / 隐私政策
+PUT    /api/v1/site/visit-slots/e8fea07a-7737-4c08-8589-1e7c86f52be4
+   -> 200 {"id": "e8fea07a-7737-4c08-8589-1e7c86f52be4", "label": "周四上午参观", "starts_at": "2026-12-13T10:05:14.785408+08:00", "ends_at": "2026-12-13T12:05:14.785408+08:00", "capacity": 35, "is_open": true, "updated_at": "2026-12-06T10:05:15.204652+08:00"}
+POST   /api/v1/site/leads/604c0388-bf53-473b-9fbe-88fab4c13c01/retry
+   -> 200 {"id": "604c0388-bf53-473b-9fbe-88fab4c13c01", "sync_status": "pending", "retry_count": 2, "last_error": null, "last_attempt_at": "2026-12-06T02:05:15.220678Z"}
+POST   /api/v1/site/applications/8350cc56-8bfd-42b5-9b6a-fa78dfa7a40f/delete
+   -> 200 {"id": "8350cc56-8bfd-42b5-9b6a-fa78dfa7a40f", "status": "deleted", "deleted_at": "2026-12-06T02:05:15.230065Z", "note": "重复报名已合并"}
+POST   /api/v1/site/privacy-policies
+   -> 201 {"id": "b4e2efd6-910a-4986-b270-7a665af20c09", "version": "2026.12", "effective_at": "2026-12-15T00:00:00+08:00", "is_current": true, "created_at": "2026-12-06T10:05:15.236279+08:00"}
+
+### 审计流水（管理员可读，接口只读）
+GET    /api/v1/site/audit-logs?limit=50
+   -> 200 [{"id": "8fbf0882-e691-408c-8ce1-8cc5ca7f1ab5", "actor_id": "aaaaaaaa-0000-4000-8000-000000000003", "action": "site.privacy_policy.publish", "target_type": "site_privacy_policy", "target_id": "b4e2efd6-910a-4986-b270-7a665af20c09", "before_hash": null, "after_hash": "630b5b3cd0ab30deef5969d95cd61634ef8644216b5b7b82de046c1c7d14ab8c", "ip_hash": "5f74ec86bcf955b81849bd28da9d49cc2fc066f06daf756cd278aff59861d2b0", "self_review": false, "detail": {"version": "2026.12"}, "created_at": "2026-12-06T10:05:15.236279+08:00"}, {"id": "d2eba15a-a4f3-4f0b-bf69-5824e4c5f998", "actor_id": "aaaaaaaa-0000-4000-...
+    审计行数：13
+    2026-12-06T10:05:15.236279+08:00  site.privacy_policy.publish      actor=aaaaaaaa self_review=False before=None after=630b5b3c ip_hash=5f74ec86
+    2026-12-06T10:05:15.226985+08:00  site.application.delete          actor=aaaaaaaa self_review=False before=deedfd84 after=1aa5ff35 ip_hash=5f74ec86
+    2026-12-06T10:05:15.217715+08:00  site.lead.retry                  actor=aaaaaaaa self_review=False before=9fa018ff after=61aafaa0 ip_hash=5f74ec86
+    2026-12-06T10:05:15.204652+08:00  site.visit_slot.configure        actor=aaaaaaaa self_review=False before=781633c4 after=ac9b8d3c ip_hash=5f74ec86
+    2026-12-06T10:05:15.193284+08:00  site.page.approve                actor=aaaaaaaa self_review=True before=bc7f34b5 after=aee1536b ip_hash=5f74ec86
+    2026-12-06T10:05:15.180557+08:00  site.page.submit_review          actor=aaaaaaaa self_review=False before=da1ddd4c after=bc7f34b5 ip_hash=5f74ec86
+    2026-12-06T10:05:15.175520+08:00  site.page.create                 actor=aaaaaaaa self_review=False before=None after=78b87fbf ip_hash=5f74ec86
+    2026-12-06T10:05:15.167175+08:00  site.page.publish                actor=aaaaaaaa self_review=False before=2603118c after=2f4af57a ip_hash=5f74ec86
+    2026-12-06T10:05:15.158755+08:00  site.page.approve                actor=aaaaaaaa self_review=False before=53b28ad7 after=5a9c1269 ip_hash=5f74ec86
+    2026-12-06T10:05:15.146684+08:00  site.page.submit_review          actor=aaaaaaaa self_review=False before=f07877bc after=53b28ad7 ip_hash=5f74ec86
+    2026-12-06T10:05:15.137219+08:00  site.media.upload                actor=aaaaaaaa self_review=False before=None after=0d8c143b ip_hash=5f74ec86
+    2026-12-06T10:05:15.126507+08:00  site.page.edit                   actor=aaaaaaaa self_review=False before=2302d061 after=f1468aa7 ip_hash=5f74ec86
+    2026-12-06T10:05:15.101095+08:00  site.page.create                 actor=aaaaaaaa self_review=False before=None after=5eb7073e ip_hash=5f74ec86
+    direct SQL count(site_audit_log) = 13
+
+### 数据库层：应用账号不能改写审计表
+    current_user=site3099_app has_table_privilege(UPDATE)=False (DELETE)=False
+    UPDATE -> InsufficientPrivilege sqlstate=42501 message=permission denied for table site_audit_log
+    DELETE -> InsufficientPrivilege sqlstate=42501
+
+### 数据库层：表属主也被触发器挡住
+    owner UPDATE -> RaiseException sqlstate=P0001 message=site_audit_log is append-only: UPDATE is not permitted
+CONTEXT:  PL/pgSQL function site_audit_log_append_only() line 3 at RAISE
+
+### 结果
+    页面状态=published 已发布版本=1
+    审计行数=13（与应用写入次数一致）

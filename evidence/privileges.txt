@@ -1,0 +1,25 @@
+== grants on site_audit_log as seen by the application role ==
+current_user: site3099_app
+site_audit_log: INSERT,SELECT
+site_page: DELETE,INSERT,SELECT,UPDATE
+site_lead: DELETE,INSERT,SELECT,UPDATE
+site_visit_slot: DELETE,INSERT,SELECT,UPDATE
+
+== has_table_privilege(current_user, 'site_audit_log', <priv>) ==
+SELECT: True
+INSERT: True
+UPDATE: False
+DELETE: False
+TRUNCATE: False
+
+== runtime probe as the application role ==
+UPDATE: InsufficientPrivilege sqlstate=42501 message=permission denied for table site_audit_log
+DELETE: InsufficientPrivilege sqlstate=42501 message=permission denied for table site_audit_log
+TRUNCATE: InsufficientPrivilege sqlstate=42501 message=permission denied for table site_audit_log
+
+== owner probe (append-only trigger) ==
+owner UPDATE: RaiseException sqlstate=P0001 message=site_audit_log is append-only: UPDATE is not permitted
+CONTEXT:  PL/pgSQL function site_audit_log_append_only() line 3 at RAISE
+
+== row count (audit trail grows by one per write) ==
+site_audit_log rows: 13
